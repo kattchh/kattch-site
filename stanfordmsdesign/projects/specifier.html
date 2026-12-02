@@ -1,0 +1,40 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="Katerina is a Bulgarian-American designer based in Helsinki, Finland. She blends design with business and engineering, creating end-to-end solutions that scale."><meta name=robots content='noindex,nofollow'><title>Specifier</title>
+<style>
+@font-face{font-family:Respira;src:url(/fonts/Respira-Black.otf) format("opentype");font-weight:900}
+html,body{margin:0;height:100%}
+body{background:#d9dadb;color:#2f3640;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;display:flex;align-items:center;justify-content:center}
+.logo{position:fixed;left:24px;top:24px;font:900 32px/1 Respira,serif;color:#2f3640;text-decoration:none}
+.box{background:#eeeeea;border:1px solid #2f3640;padding:32px;width:min(440px,calc(100vw - 48px))}
+h1{margin:0 0 6px;font-size:28px;letter-spacing:-.03em}
+p{margin:0 0 18px;color:#454b52}
+input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #2f3640;background:#fff;color:#2f3640}
+button{margin-top:12px;font:inherit;font-weight:600;padding:11px 18px;border:1px solid #2f3640;background:#2f3640;color:#fff;cursor:pointer}
+button[disabled]{opacity:.5;cursor:wait}
+.err{color:#a33;min-height:20px;margin-top:10px;font-size:14px}
+.back{display:inline-block;margin-top:14px;margin-left:12px;color:#454b52}
+.shake{animation:sh .3s}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
+<a class=logo href=/stanfordmsdesign/>kattch</a>
+<form class=box id=f autocomplete=off>
+<h1>Specifier</h1><p>This project is password protected. Paste the password to continue.</p>
+<label for=pw hidden>Password</label><input id=pw type=password placeholder=Password autofocus autocomplete=off>
+<button id=go type=submit>Open</button><a class=back href=/stanfordmsdesign/>Back</a>
+<div class=err id=err role=alert></div></form>
+<script>
+(function(){
+var f=document.getElementById('f'),pw=document.getElementById('pw'),go=document.getElementById('go'),err=document.getElementById('err');
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function open(pass){
+  var r=await fetch('/stanfordmsdesign/specifier.enc'); var d=await r.json();
+  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(d.s),iterations:d.i,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.n)},key,b64(d.c));
+  return new TextDecoder().decode(pt);
+}
+f.addEventListener('submit',async function(e){
+  e.preventDefault(); err.textContent=''; go.disabled=true; go.textContent='Checking…';
+  try{ var html=await open(pw.value); document.open(); document.write(html); document.close(); }
+  catch(x){ err.textContent='That password is not right.'; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); go.disabled=false; go.textContent='Open'; pw.select(); }
+});
+})();
+</script></html>
