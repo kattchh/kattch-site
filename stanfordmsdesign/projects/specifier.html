@@ -17,7 +17,7 @@ button[disabled]{opacity:.5;cursor:wait}
 <a class=logo href=/stanfordmsdesign/>kattch</a>
 <form class=box id=f autocomplete=off>
 <h1>Specifier</h1><p>This project is password protected. Paste the password to continue.</p>
-<label for=pw hidden>Password</label><input id=pw type=password placeholder=Password autofocus autocomplete=off>
+<label for=pw hidden>Password</label><input id=pw type=text placeholder='Paste the password' autofocus autocomplete=off autocapitalize=off spellcheck=false>
 <button id=go type=submit>Open</button><a class=back href=/stanfordmsdesign/>Back</a>
 <div class=err id=err role=alert></div></form>
 <script>
@@ -31,6 +31,7 @@ async function open(pass){
   var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.n)},key,b64(d.c));
   return new TextDecoder().decode(pt);
 }
+(async function(){var saved=sessionStorage.getItem('kattch_pw');if(saved){try{var html=await open(saved);document.open();document.write(html);document.close()}catch(x){sessionStorage.removeItem('kattch_pw')}}})();
 f.addEventListener('submit',async function(e){
   e.preventDefault(); err.textContent=''; go.disabled=true; go.textContent='Checking…';
   try{ var html=await open(pw.value); document.open(); document.write(html); document.close(); }

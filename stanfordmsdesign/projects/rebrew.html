@@ -540,4 +540,31 @@ main{padding-bottom:56px}
 .lk{width:100%;height:100%;min-height:200px;display:flex;align-items:center;justify-content:center;color:#5a6068;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .cases4 .locked .im{aspect-ratio:4/3}
 .locked .nm,.locked .tg,.locked .ln{color:#6b7076}
+
+.locked{cursor:default}
+.locked .im{background:#d3d4d6;display:flex;align-items:center;justify-content:center;padding:24px}
+.lkf{width:min(360px,100%);display:flex;flex-direction:column;gap:10px}
+.lkf label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#454b52}
+.lkf input{font:inherit;padding:12px;border:1px solid var(--ink);background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.lkf button{align-self:flex-start;font:inherit;font-weight:600;padding:10px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.lkf button[disabled]{opacity:.5;cursor:wait}
+.lkerr{min-height:18px;font-size:14px;color:#a33}
+.shake{animation:sh .3s}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.locked .nm{color:var(--ink)}
+
+.locked{cursor:pointer}
+.locked .im{position:relative;display:block;padding:0;background:var(--grey)}
+.locked .lkf{position:absolute;inset:0;width:auto;display:none;align-items:center;justify-content:center;background:rgba(178,180,184,.9);padding:24px}
+.locked .lkf>*{width:min(360px,100%)}
+.locked .lkf button{width:auto}
+.locked.open .lkf{display:flex;flex-direction:column;gap:10px;align-items:center}
+.locked.open .im img,.locked.open .im video{filter:grayscale(1)}
+.locked .lkbadge{position:absolute;left:12px;bottom:12px;background:#eeeeea;border:1px solid var(--ink);padding:5px 9px;font-size:12px;font-weight:600;text-transform:uppercase}
+.locked.open .lkbadge{display:none}
+.locked:hover .nm{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.locked .nm{color:var(--ink)}
+
+.locked.open .lkf{display:grid;justify-content:center;align-content:center;grid-template-columns:min(360px,100%);gap:10px}
+.locked .lkf>*{width:auto}
+.locked .lkf button{justify-self:start}
 </style><body><a class=skip href=#main>Skip to content</a><div class=top><a class=logo href='../index.html' aria-label='kattch home'>kattch</a></div><main id=main><div class=proj-grid><div class=gal data-slug='rebrew'><figure class='gi wide' data-src='/img/added/rebrew/01.jpg'><img src='/img/added/rebrew/01.jpg' width=2000 height=1413 alt='ReBrew — image 1' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/02.jpg'><img src='/img/added/rebrew/02.jpg' width=2000 height=1413 alt='ReBrew — image 2' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/03.jpg'><img src='/img/added/rebrew/03.jpg' width=2000 height=1413 alt='ReBrew — image 3' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/04.jpg'><img src='/img/added/rebrew/04.jpg' width=2000 height=1413 alt='ReBrew — image 4' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/05.jpg'><img src='/img/added/rebrew/05.jpg' width=1516 height=1071 alt='ReBrew — image 5' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/06.jpg'><img src='/img/added/rebrew/06.jpg' width=1516 height=1071 alt='ReBrew — image 6' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/07.jpg'><img src='/img/added/rebrew/07.jpg' width=1516 height=1071 alt='ReBrew — image 7' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/08.jpg'><img src='/img/added/rebrew/08.jpg' width=1516 height=1071 alt='ReBrew — image 8' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/09.jpg'><img src='/img/added/rebrew/09.jpg' width=2000 height=1413 alt='ReBrew — image 9' loading=lazy ></figure><figure class='gi wide' data-src='/img/added/rebrew/10.jpg'><img src='/img/added/rebrew/10.jpg' width=2000 height=1413 alt='ReBrew — image 10' loading=lazy ></figure></div><aside class=info><h1 data-ed='project:rebrew:title'>ReBrew</h1><p class=meta data-ed='project:rebrew:meta'>MIT Product Design &amp; Development · 2023</p><div class='move'><h2>The move</h2><p data-ed='project:rebrew:move' data-ph='Add the move…'>Everyone was designing a better cup. We asked where 25,000 tonnes of used coffee grounds go every day.</p></div><div class=blk><h2 data-ed='project:rebrew:body.1.0'>What I did</h2><p data-ed='project:rebrew:body.1.1'>I stepped into the product manager role on a team of RISD designers and MIT engineering and business students, translating between the three. I brought FigJam into our meetings and co-developed the coffee-ground composite with EK Sun across 20+ material samples.</p></div><div class=blk><h2 data-ed='project:rebrew:body.2.0'>Outcome</h2><p data-ed='project:rebrew:body.2.1'>A compostable cup made from used grounds. Our team estimated 2.1 eCO₂ per cup, versus 3.6 for a ceramic mug and 13.5 for paper. We finished about a week and a half early.</p></div><div class=blk><h2 data-ed='project:rebrew:body.3.0'>Learnings</h2><p data-ed='project:rebrew:body.3.1'>Speaking the language of engineers and MBAs is a design skill. It kept a six-person, three-discipline team moving fast.</p></div></aside></div></main><script src='/lightbox.js' defer></script><script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.cases4 video').forEach(function(v){v.preload='auto';v.play().catch(function(){})})</script><script>document.querySelectorAll('.ecard video,.ccard video').forEach(function(v){var a=v.closest('a');a.addEventListener('mouseenter',function(){v.play()});a.addEventListener('mouseleave',function(){v.pause()});a.addEventListener('focus',function(){v.play()});a.addEventListener('blur',function(){v.pause()})})</script></body></html>
