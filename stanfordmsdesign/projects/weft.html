@@ -307,12 +307,14 @@ footer a:hover{background:none}
 .artg{grid-template-columns:repeat(4,1fr)!important;gap:28px 14px!important;padding-top:8px}
 .artg figure.gi{margin:0;cursor:zoom-in}
 .artg figure.gi.wide{grid-column:auto}
-.artg img{width:100%;height:auto;display:block;border:0!important}
+.artg{grid-auto-flow:row!important}.artg figure.gi.sp2{grid-column:span 2}.artg figure.gi.sp3{grid-column:span 3}.artg figure.gi.sp4{grid-column:span 4}   /* how many of the 4 columns a piece takes (set in the editor) */
+.artg :is(img,video){width:100%;height:auto;display:block;border:0!important}
 .artg figcaption{font-size:13px;line-height:1.35;color:#33383e;padding-top:7px}
 .artg figcaption b{font-weight:700}
 .gal figure.gi{cursor:zoom-in}
-@media(max-width:1000px){.artg{grid-template-columns:repeat(3,1fr)!important}}
-@media(max-width:640px){.artg{grid-template-columns:repeat(2,1fr)!important}}
+.gal .gi.pr{display:none!important}   /* progress shots live inside their finished piece's pop-up */
+@media(max-width:1000px){.artg{grid-template-columns:repeat(3,1fr)!important}.artg figure.gi.sp4{grid-column:span 3}}
+@media(max-width:640px){.artg{grid-template-columns:repeat(2,1fr)!important}.artg figure.gi.sp3,.artg figure.gi.sp4{grid-column:span 2}}
 .mimore{display:flex;align-items:center;justify-content:center;background:#e2e3e0;font-size:34px;letter-spacing:-.03em}
 .mt.more:hover .mimore{background:#d6d7d3}
 body.lb-open{overflow:hidden}
@@ -399,7 +401,7 @@ body.lb-open{overflow:hidden}
 
 /* thin dark frame around every image, as in the portfolio PDF */
 .pc2 .im,.tni{border:1px solid var(--ink)}
-.gal img,.gal video,.artg img{border:1px solid var(--ink)!important}
+.gal img,.gal video,.artg :is(img,video){border:1px solid var(--ink)!important}
 .lbs img{border:1px solid var(--ink)}
 .lbt{border:1px solid var(--ink)}
 .lbt.on{outline-offset:1px}
