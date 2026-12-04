@@ -392,7 +392,8 @@ body.lb-open{overflow:hidden}
 .mrt{display:flex;gap:8px;justify-content:flex-end}
 .tn{display:block;width:var(--tw);flex:0 0 auto}
 .tni{position:relative;aspect-ratio:1;border-radius:0;overflow:hidden;background:var(--grey)}
-.draft{position:absolute;top:5px;left:5px;z-index:2;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tn:has(.draft),.pc2:has(.draft){opacity:.5}   /* hidden-on-live (draft) projects: shown at half opacity locally */
+.draft{display:none!important;position:absolute;top:5px;left:5px;z-index:2;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .tni img,.tni video{width:100%;height:100%;object-fit:cover;display:block;border:0}
 .tnmore{display:flex;align-items:center;justify-content:center;background:#e2e3e0;font-size:clamp(15px,1.6vw,22px);letter-spacing:-.03em}
 .tn:hover .tni{outline:2px solid var(--ink);outline-offset:2px}
