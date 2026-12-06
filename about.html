@@ -113,6 +113,7 @@ footer{margin-top:56px;border-top:1px solid var(--ink);padding-top:16px;display:
 .gal:not(.artg) .gi :is(img,video){background:var(--ink)}   /* sub-pixel widths can leave a hairline between the picture and its border: make it the border colour */
 .gal .gi.cap{margin:-1px 0 12px;align-self:stretch;display:flex}   /* two captions in one row match the taller one's height */
 .gal .gi.cap p{flex:1;margin:0;background:#fff;border:1px solid var(--ink);padding:10px 12px;font-size:14px;line-height:1.4;color:#2a2f35;white-space:pre-line}
+.gal .gi.cap .team a{text-decoration:underline;text-underline-offset:3px}.gal .gi.cap .team a:hover{background:var(--lime)}
 .gal .gi.txt{align-self:start;padding:2px 0}
 .gal .gi.div{align-self:center;display:flex;align-items:center;height:36px;margin:0 0 12px!important;padding:0}.gal .gi.div hr{width:100%;border:0;border-top:1px solid var(--ink);margin:0}   /* same stroke as the image borders */
 .gal .gi.txt p{margin:0;font-size:clamp(22px,2.6vw,36px);font-weight:300;line-height:1.12;letter-spacing:-.015em;color:var(--ink);white-space:pre-line;text-wrap:pretty}
@@ -210,6 +211,7 @@ html{background:#eeeeea}
 .chip{background:none;border:1px solid var(--ink);padding:7px 12px;color:var(--ink);font:700 12px -apple-system,sans-serif;text-transform:uppercase;cursor:pointer}
 .chip sup{font-size:.8em;margin-left:2px}.chip:hover,.chip.on{background:var(--ink);color:#eeeeea}
 .wk .lbl{margin:0 0 16px;border-top:1px solid var(--ink)}
+.logos{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-evenly;gap:18px 28px;border-top:1px solid var(--ink);padding:20px 0;margin-top:24px}.wk .logos+.lbl{margin-top:0!important}.logos .lgm{display:block;flex:0 1 auto;min-width:0;background:var(--ink);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}.logos .lgm[aria-label='Aalto University']{position:relative;top:4px}.logos .lgm img{display:block;width:auto;min-width:0;max-width:100%;object-fit:contain;visibility:hidden}@media(max-width:700px){.logos{flex-wrap:wrap;justify-content:flex-start;gap:16px 28px}.logos .lgm{flex:none}}
 .cases4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 16px;margin-bottom:80px}
 .pc2{margin-top:0!important}
 .t{transition:opacity .25s}.t.dim{opacity:.18}
@@ -312,6 +314,10 @@ footer a:hover{background:none}
 .artg :is(img,video){width:100%;height:auto;display:block;border:0!important}
 .artg figcaption{font-size:13px;line-height:1.35;color:#33383e;padding-top:7px}
 .artg figcaption b{font-weight:700}
+/* the four untitled charcoals read as one 2x2 set: row gap = column gap */
+.artg figure.gi[data-src='img/Art/18.jpg'] figcaption:empty,.artg figure.gi[data-src='img/Art/21.jpg'] figcaption:empty,.artg figure.gi[data-src='img/Art/20.jpg'] figcaption:empty,.artg figure.gi[data-src='img/Art/19.jpg'] figcaption:empty{display:none!important}
+.artg figure.gi[data-src='img/Art/18.jpg'],.artg figure.gi[data-src='img/Art/21.jpg']{margin-bottom:-14px!important}
+@media(max-width:640px){.artg figure.gi[data-src='img/Art/20.jpg']{margin-bottom:-14px!important}}
 .gal figure.gi{cursor:zoom-in}
 .gal .gi.pr{display:none!important}   /* progress shots live inside their finished piece's pop-up */
 @media(max-width:1000px){.artg{grid-template-columns:repeat(3,1fr)!important}.artg figure.gi.sp4{grid-column:span 3}}
@@ -420,6 +426,13 @@ body.lb-open{overflow:hidden}
 .cases4 .pc2 .tg{margin-top:12px;font-size:13px}
 .cases4 .pc2 .ln{font-size:clamp(20px,1.9vw,28px);font-weight:400;line-height:1.25;letter-spacing:-.01em;max-width:34ch;margin-top:12px;color:var(--ink)}
 .wk .lbl{margin-top:8px}
+/* tags are a small gray line between the title and the one-liner, hugging the title */
+.cases4 .pc2{display:flex!important;flex-direction:column;align-items:flex-start}
+.cases4 .pc2>.im{align-self:stretch}
+.cases4 .pc2>.tg{order:2;margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#6b7076}
+.cases4 .pc2>.nm{order:1;margin-top:18px}
+.cases4 .pc2>.ln{order:3;margin-top:14px}
+.cases4 .pc2[hidden]{display:none!important}
 @media(max-width:800px){.cases4{grid-template-columns:1fr!important}.cases4 .pc2 .im,.cases4 .pc2:last-child:nth-child(odd) .im{aspect-ratio:4/3}}
 
 /* narrative case-study layout: title block, hero image, then each story section beside its own images */
@@ -530,7 +543,17 @@ main{padding-bottom:56px}
 }
 .lbl{margin-top:0}
 
-@media(min-width:1001px){.tn{flex:0 0 calc((100% - 96px) / 5)}}
+@media(min-width:1001px){.mr{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:24px}.mrn{grid-column:1/3}.mrt{grid-column:3/-1;column-gap:24px}.tn{flex:0 0 calc((100% - 120px) / 6)}}
+@media(min-width:561px) and (max-width:1000px){.mrt{column-gap:24px}.tn{flex:0 0 calc((100% - 72px) / 4)}}
+
+.wk .lblx{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.seeall{background:none;border:0;padding:0;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.mlist2:not(.all) .tnx,.mlist2:not(.all) .mrx{display:none}
+/* see all: row name above, tiles left-aligned, 8 across (4 = one case-study width) */
+.all .mr{grid-template-columns:minmax(0,1fr);row-gap:10px}
+.all .mrn{grid-column:1;align-self:start}
+.all .mrt{grid-column:1;justify-content:flex-start;column-gap:24px}
+@media(min-width:1001px){.all .tn{flex:0 0 calc((100% - 168px) / 8)}}
 
 .top nav{display:none}
 .end{margin-top:72px;padding-bottom:72px}
@@ -596,4 +619,9 @@ main{padding-bottom:56px}
 .mrt .tn{min-width:0}
 .tnc{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;min-height:2.5em}
 .tni{width:100%}
-</style><body><a class=skip href=#main>Skip to content</a><div class=top><a class=logo href='index.html' aria-label='kattch home'>kattch</a></div><main id=main><div class=about><p class=lead data-ed='about::p.0'>Katerina is a Bulgarian-American designer based in Helsinki, Finland. She blends design with business and engineering, creating end-to-end solutions that scale.</p><div><p class=body data-ed='about::p.1'>I came to RISD to paint, chose industrial design a week before the deadline so I wouldn’t be boxed in, and snuck into a graduate business course on the side. Since then I have designed inside a corporation (ABB), consulted (Dynamic Sky), and built startups (Aalto Founder Sprint, Pharos).</p><p class=body data-ed='about::p.2'>What ties it together: I’m obsessed with making things intuitive, whether it’s an object, a piece of software or a pitch.</p><p class=body data-ed='about::p.3'>Along the way: €400K in investor soft commitments and a 220+ business waitlist during Aalto Founder Sprint, and wins at Stanford × Google DeepMind and Junction × Wolt.</p><div class=pills><a href='projects/hearing-aid.html'>industrial designer</a><a href='projects/rebrew.html'>product manager</a><a href='about.html'>researcher</a><a href='projects/fluent-in-music.html'>strategist</a><a href='projects/weft.html'>material tinkerer</a><a href='about.html'>founder</a><a href='about.html'>storyteller</a><a href='about.html'>door-knocker</a></div><p class=body style='margin-top:28px'><a href='mailto:katerina@kattch.com'>katerina@kattch.com</a> &nbsp;·&nbsp; <a href='https://linkedin.com/in/kattch'>LinkedIn</a></p></div></div></main><script src='lightbox.js' defer></script><script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.cases4 video').forEach(function(v){v.preload='auto';v.play().catch(function(){})})</script><script>document.querySelectorAll('.ecard video,.ccard video').forEach(function(v){var a=v.closest('a');a.addEventListener('mouseenter',function(){v.play()});a.addEventListener('mouseleave',function(){v.pause()});a.addEventListener('focus',function(){v.play()});a.addEventListener('blur',function(){v.pause()})})</script></body></html>
+
+.tn.tnsoon{cursor:default}
+.tn.tnsoon .tni,.tn.tnsoon:hover .tni{outline:0}
+.tn.tnsoon .tni{opacity:.5}
+.tn.tnsoon .tnc{color:#6b7076}
+</style><body><a class=skip href=#main>Skip to content</a><div class=top><a class=logo href='index.html' aria-label='kattch home' data-ed='auto::7a8ad957d6'>kattch</a></div><main id=main><div class=about><p class=lead data-ed='about::p.0'>Katerina is a Bulgarian-American designer based in Helsinki, Finland. She blends design with business and engineering, creating end-to-end solutions that scale.</p><div><p class=body data-ed='about::p.1'>I came to RISD to paint, chose industrial design a week before the deadline so I wouldn’t be boxed in, and snuck into a graduate business course on the side. Since then I have designed inside a corporation (ABB), consulted (Dynamic Sky), and built startups (Aalto Founder Sprint, Pharos).</p><p class=body data-ed='about::p.2'>What ties it together: I’m obsessed with making things intuitive, whether it’s an object, a piece of software or a pitch.</p><p class=body data-ed='about::p.3'>Along the way: €400K in investor soft commitments and a 220+ business waitlist during Aalto Founder Sprint, and wins at Stanford × Google DeepMind and Junction × Wolt.</p><div class=pills><a href='projects/hearing-aid.html' data-ed='auto::ab6750352c'>industrial designer</a><a href='projects/rebrew.html' data-ed='auto::0bd8f9672a'>product manager</a><a href='about.html' data-ed='auto::eac39bc377'>researcher</a><a href='projects/fluent-in-music.html' data-ed='auto::d1329471f5'>strategist</a><a href='projects/weft.html' data-ed='auto::18c460f0cd'>material tinkerer</a><a href='about.html' data-ed='auto::caaa84acca'>founder</a><a href='about.html' data-ed='auto::2437f3f275'>storyteller</a><a href='about.html' data-ed='auto::43f0fb3075'>door-knocker</a></div><p class=body style='margin-top:28px'><a href='mailto:katerina@kattch.com' data-ed='auto::7494510cc4'>katerina@kattch.com</a> &nbsp;·&nbsp; <a href='https://linkedin.com/in/kattch' data-ed='auto::e884c507c5'>LinkedIn</a></p></div></div></main><script src='lightbox.js' defer></script><script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.cases4 video').forEach(function(v){v.preload='auto';v.play().catch(function(){})})</script><script>document.querySelectorAll('.ecard video,.ccard video').forEach(function(v){var a=v.closest('a');a.addEventListener('mouseenter',function(){v.play()});a.addEventListener('mouseleave',function(){v.pause()});a.addEventListener('focus',function(){v.play()});a.addEventListener('blur',function(){v.pause()})})</script></body></html>
