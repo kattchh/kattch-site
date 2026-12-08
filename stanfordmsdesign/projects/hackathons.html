@@ -560,18 +560,24 @@ main{padding-bottom:56px}
 
 .top nav{display:none}
 .end{margin-top:72px;padding-bottom:72px}
-.endg{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;padding-top:18px}
+.endg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:24px;align-items:start;padding-top:18px}
 .endt{margin:0;font-size:clamp(20px,1.9vw,28px);line-height:1.25;font-weight:400;max-width:34ch}
-.endl{display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:500;align-items:flex-start}
+.endb{margin:16px 0 0;font-size:16px;line-height:1.5;font-weight:300;max-width:62ch}
+.endd .endb:first-child{margin-top:0}
+.endd{grid-column:2;grid-row:1/span 2}
+.endl{grid-column:1;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px;font-size:16px;font-weight:500;align-items:flex-start}
 .endl a{text-decoration:underline;text-underline-offset:4px}
 .endl a:hover{background:none;color:#000}
+.nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.nm:hover{background:none;color:#000;text-decoration-thickness:2px}
+.endc{margin:48px 0 0;font-size:12px;opacity:.65}
 .more{border-top:1px solid #cfd0d2;margin-top:14px;padding-top:12px}
 .more summary{display:block;white-space:nowrap;cursor:pointer;font-size:13px;font-weight:600;text-transform:uppercase;color:#6b7076;list-style:none}
 .more summary::-webkit-details-marker{display:none}
 .more summary:before{content:"+ "}
 .more[open] summary:before{content:"– "}
 .ed-on .more>summary{pointer-events:auto}
-@media(max-width:800px){.endg{grid-template-columns:1fr}}
+@media(max-width:800px){.endg{grid-template-columns:1fr;grid-template-rows:none}.endd,.endl{grid-column:auto;grid-row:auto}}
 
 .proj-grid{padding-top:0!important}
 .info{top:16px}
@@ -644,7 +650,7 @@ main{padding-bottom:56px}
 .tn.tnsoon .tni,.tn.tnsoon:hover .tni{outline:0}
 .tn.tnsoon .tni{opacity:.5}
 .tn.tnsoon .tnc{color:#6b7076}
-</style><body><a class=skip href=#main>Skip to content</a><style>.top{justify-content:space-between!important;align-items:center!important}.top nav.mn{display:flex!important;gap:22px}.top nav.mn a{display:inline!important;border:0;padding:4px 0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}.top nav.mn a:hover{background:none;text-decoration:underline;text-underline-offset:4px}</style><div class=top><a class=logo href='../index.html' aria-label='kattch home'>kattch</a><nav class=mn aria-label=Main><a href='../index.html' data-ed='auto::0f9263536b'>Work</a><a href='../about.html' data-ed='auto::8f7f4c1ce7'>About</a><a href='../index.html#about-contact' data-ed='auto::bbaff12800'>Contact</a></nav></div><main id=main><div class=proj-grid><div class=gal data-slug='hackathons' data-keep='img/o_Hack/00.jpg'><figure class='gi wide hc' id=hk0 style='grid-row:1;grid-column:1/span 2' data-src='/img/o_Hack/00.jpg'><img src='/img/o_Hack/00.jpg' width=1200 height=1600 alt='Hackathons — image 1' loading=lazy ></figure><figure class='gi cap' style='grid-row:2;grid-column:1/span 2' data-src='cap:mxcakqsw'><p>Junction × Wolt: Wolt Cravings sends your 2am #foodtok craving to your door. I designed and built the Figma prototype in 48 hours at Europe’s largest hackathon.
+</style><body><a class=skip href=#main>Skip to content</a><style>.top{justify-content:space-between!important;align-items:center!important}.top nav.mn{display:flex!important;gap:22px}.top nav.mn a{display:inline!important;border:0;padding:4px 0;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}.top nav.mn a:hover{background:none;text-decoration:underline;text-underline-offset:4px}</style><div class=top><a class=logo href='../index.html' aria-label='kattch home'>kattch</a><nav class=mn aria-label=Main><a href='../index.html' data-ed='auto::0f9263536b'>Work</a><a href='../index.html#about-contact' data-ed='auto::8f7f4c1ce7'>About</a></nav></div><main id=main><div class=proj-grid><div class=gal data-slug='hackathons' data-keep='img/o_Hack/00.jpg'><figure class='gi wide hc' id=hk0 style='grid-row:1;grid-column:1/span 2' data-src='/img/o_Hack/00.jpg'><img src='/img/o_Hack/00.jpg' width=1200 height=1600 alt='Hackathons — image 1' loading=lazy ></figure><figure class='gi cap' style='grid-row:2;grid-column:1/span 2' data-src='cap:mxcakqsw'><p>Junction × Wolt: Wolt Cravings sends your 2am #foodtok craving to your door. I designed and built the Figma prototype in 48 hours at Europe’s largest hackathon.
 
 <em class=team>Team: <a href='https://www.linkedin.com/in/melanymacias/' target=_blank rel=noopener>Melany Macías</a>, <a href='https://www.linkedin.com/in/lkharlashkin/' target=_blank rel=noopener>Lev Kharlashkin</a>, <a href='https://www.linkedin.com/in/artur-roos/' target=_blank rel=noopener>Artur Roos</a> and <a href='https://www.linkedin.com/in/yehor-tere/' target=_blank rel=noopener>Yehor Tereshchenko</a></em></p></figure><figure class='gi wide' data-r="4:3" style='grid-row:3;grid-column:1/span 2' data-src='/img/o_Hack/01.jpg'><img src='/img/o_Hack/01.jpg' width=1200 height=1600 alt='Hackathons — image 3' loading=lazy ></figure><figure class='gi' style='grid-row:4;grid-column:1/span 1' data-src='/vid/added/hackathons/0d684d4df7.mp4'><video src='/vid/added/hackathons/0d684d4df7.mp4' autoplay muted loop playsinline preload=metadata  aria-label='Hackathons video'></video></figure><figure class='gi m-ok' data-r="match" style='grid-row:4;grid-column:2/span 1' data-src='/img/added/hackathons/8eac5f8f98.jpg'><img src='/img/added/hackathons/8eac5f8f98.jpg' width=1554 height=2000 alt='Hackathons — image 5' loading=lazy ></figure><figure class='gi wide div' style='grid-row:5;grid-column:1/span 2' data-src='div:mxauew54'><hr></figure><figure class='gi wide hc' id=hk1 style='grid-row:6;grid-column:1/span 2' data-src='/img/added/hackathons/cb7df9f26e.jpg'><img src='/img/added/hackathons/cb7df9f26e.jpg' width=1600 height=1200 alt='Hackathons — image 7' loading=lazy ></figure><figure class='gi cap' style='grid-row:7;grid-column:1/span 2' data-src='cap:mxcal3f1'><p>Stanford × Google DeepMind: Built and pitched an agentic video editor in a three-hour sprint. One of five winning teams from 4,000+ applicants.
 
