@@ -110,3 +110,17 @@
   var m = location.hash.match(/^#p(\d+)$/);
   if (m) { var its0 = collect(groups[0]), k = +m[1] - 1; if (its0[k]) open(groups[0], k); }
 })();
+
+/* autoplay fallback: some browsers skip or block the autoplay attribute, so ask again when a clip scrolls into view and on the first click / key / tap */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('video[autoplay]'));
+  if (!vids.length) return;
+  function play(v) { if (!v.paused) return; v.muted = true; var p = v.play(); if (p) p.catch(function () {}); }
+  function inView(v) { var r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); }); });
+    vids.forEach(function (v) { io.observe(v); v.addEventListener('canplay', function () { if (inView(v)) play(v); }, { once: true }); });
+  } else vids.forEach(play);
+  /* a blocked browser only allows playback from inside a user action, so start every clip then */
+  ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { addEventListener(t, function () { vids.forEach(play); }, { once: true, capture: true, passive: true }); });
+})();
