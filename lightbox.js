@@ -58,7 +58,7 @@
   function setBig(f) {   // the big view is an <img> for pictures and a looping <video> for clips
     var a = f.querySelector('img,video');
     if (isV(f)) { vid.src = src(f); vid.hidden = false; big.hidden = true; vid.play().catch(function () {}); }
-    else { vid.pause(); vid.removeAttribute('src'); vid.hidden = true; big.hidden = false; big.src = src(f); big.alt = a.alt || ''; }
+    else { vid.pause(); vid.removeAttribute('src'); vid.hidden = true; big.hidden = false; big.src = a.dataset.full ? new URL(a.dataset.full, location.href).href : src(f); big.alt = a.alt || ''; }
   }
   function show(i) {
     i = (i + items.length) % items.length; cur = i;
@@ -111,16 +111,18 @@
   if (m) { var its0 = collect(groups[0]), k = +m[1] - 1; if (its0[k]) open(groups[0], k); }
 })();
 
-/* autoplay fallback: some browsers skip or block the autoplay attribute, so ask again when a clip scrolls into view and on the first click / key / tap */
+/* gallery clips: start loading about a screen before they appear, play while on screen, pause when off it.
+   Also covers browsers that skip or block autoplay: ask again on a click / key / tap. */
 (function () {
-  var vids = [].slice.call(document.querySelectorAll('video[autoplay]'));
+  var vids = [].slice.call(document.querySelectorAll('video[autoplay], video[data-auto]'));
   if (!vids.length) return;
   function play(v) { if (!v.paused) return; v.muted = true; var p = v.play(); if (p) p.catch(function () {}); }
   function inView(v) { var r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+  function load(v) { if (v.preload === 'auto') return; v.preload = 'auto'; if (v.readyState === 0) v.load(); }
   if (window.IntersectionObserver) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); }); });
-    vids.forEach(function (v) { io.observe(v); v.addEventListener('canplay', function () { if (inView(v)) play(v); }, { once: true }); });
+    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }); }, { rootMargin: '100% 0px' });
+    var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); });
+    vids.forEach(function (v) { near.observe(v); seen.observe(v); v.addEventListener('canplay', function () { if (inView(v)) play(v); }, { once: true }); });
   } else vids.forEach(play);
-  /* a blocked browser only allows playback from inside a user action, so start every clip then */
-  ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { addEventListener(t, function () { vids.forEach(play); }, { once: true, capture: true, passive: true }); });
+  ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { addEventListener(t, function () { vids.filter(inView).forEach(play); }, { capture: true, passive: true }); });
 })();
