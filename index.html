@@ -680,7 +680,7 @@ a[href^=http]:hover,a[href^=mailto]:hover{color:#1a55e3!important}
   var spot = document.querySelector('.spot'), mount = spot && spot.querySelector('.spotmount');
   if (!mount) return;
   var URI = 'spotify:playlist:6aJRToCBoxQIePi3fedKsB';
-  var ctl = null, playing = false, started = false, pill = null, ov = null, cur = '', homeTitle = document.title, other = false, resumeAfter = false, ckT = 0, ytp = [];
+  var ctl = null, playing = false, started = false, pill = null, ov = null, cur = '', homeTitle = document.title, other = false, resumeAfter = false, ckT = 0, ytp = [], closedAt = 0;
   function norm(p) { return p.replace(/index\.html$/, ''); }
   var HOME = norm(location.pathname), HOMEURL = location.href.split('#')[0];
   function editing() { return document.body.classList.contains('ed-on'); }
@@ -693,7 +693,7 @@ a[href^=http]:hover,a[href^=mailto]:hover{color:#1a55e3!important}
         ctl = c;
         c.addListener('playback_update', function (e) {
           var d = (e && e.data) || {}; playing = !d.isPaused;
-          if (playing && !started) { started = true; showPill(); }
+          if (playing && !started && Date.now() - closedAt > 2500) { started = true; showPill(); }
           paint();
         });
       });
@@ -707,25 +707,28 @@ a[href^=http]:hover,a[href^=mailto]:hover{color:#1a55e3!important}
 
   /* 2. the pill */
   function showPill() {
-    if (pill) return;
+    if (pill) { pill.style.display = ''; requestAnimationFrame(function () { pill.classList.add('on'); }); paint(); return; }
     var b = document.createElement('base'); b.href = HOMEURL; document.head.insertBefore(b, document.head.firstChild);   // home's relative links keep pointing at home while the address bar shows a project
     var st = document.createElement('style');
-    st.textContent = '#mpill{position:fixed;right:16px;bottom:16px;z-index:1000002;display:flex;align-items:center;gap:9px;padding:9px 15px 9px 13px;border:1px solid var(--ink,#2f3640);border-radius:999px;background:#fbfbf9;color:var(--ink,#2f3640);font:500 13px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}' +
-      '#mpill.on{opacity:1;transform:none}#mpill:hover{background:#fff}#mpill i{display:flex;align-items:flex-end;gap:2px;height:12px}#mpill i b{width:3px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;transform:scaleY(.35)}' +
+    st.textContent = '#mpill{position:fixed;right:16px;bottom:16px;z-index:1000002;display:flex;align-items:stretch;border:1px solid var(--ink,#2f3640);border-radius:999px;background:#fbfbf9;color:var(--ink,#2f3640);font:500 13px/1 inherit;font-family:inherit;box-shadow:0 2px 10px rgba(0,0,0,.14);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;overflow:hidden}#mpill button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;color:inherit;font:inherit}#mpill .mpt{gap:10px;padding:10px 14px 10px 15px}#mpill .mpx{padding:0 15px 0 14px;margin-left:2px;border-left:1px solid rgba(47,54,64,.35);font-size:18px;line-height:1;opacity:.65}#mpill .mpx:hover{opacity:1}#mpill button:hover{background:#ecece6}#mpill u{display:block;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor;margin:0 1px 0 2px}#mpill.pl u{display:none}#mpill:not(.pl) i{display:none}#mpill .lb{display:inline-grid}#mpill .lb b{grid-area:1/1;font-weight:inherit;white-space:nowrap}#mpill:not(.pl) .lb .p,#mpill.pl .lb .l{visibility:hidden}#mpill button:focus-visible{outline:2px solid var(--ink,#2f3640);outline-offset:-4px}' +
+      '#mpill.on{opacity:1;transform:none}#mpill i{display:flex;align-items:flex-end;gap:2px;height:12px}#mpill i b{width:3px;height:100%;background:currentColor;border-radius:1px;transform-origin:bottom;transform:scaleY(.35)}' +
       '#mpill.pl i b{animation:mpb .9s ease-in-out infinite}#mpill.pl i b:nth-child(2){animation-delay:.2s}#mpill.pl i b:nth-child(3){animation-delay:.4s}@keyframes mpb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}' +
-      'html.mov{overflow:hidden}@media(prefers-reduced-motion:reduce){#mpill.pl i b{animation:none;transform:scaleY(.8)}}@media(max-width:500px){#mpill{right:10px;bottom:10px;padding:8px 12px 8px 10px}}.dev #mpill{bottom:58px}';
+      'html.mov{overflow:hidden}@media(prefers-reduced-motion:reduce){#mpill.pl i b{animation:none;transform:scaleY(.8)}}@media(max-width:500px){#mpill{right:10px;bottom:10px}#mpill .mpt{padding:8px 10px 8px 12px}#mpill .mpx{padding:0 11px 0 9px}}.dev #mpill{bottom:58px}';
     document.head.appendChild(st);
-    pill = document.createElement('button'); pill.id = 'mpill'; pill.type = 'button';
-    pill.innerHTML = '<i aria-hidden=true><b></b><b></b><b></b></i><span></span>';
-    pill.addEventListener('click', function () { resumeAfter = false; if (ctl) ctl.togglePlay(); });
+    pill = document.createElement('div'); pill.id = 'mpill';
+    pill.innerHTML = '<button type=button class=mpt><u aria-hidden=true></u><i aria-hidden=true><b></b><b></b><b></b></i><span class=lb>Secret Playlist</span></button><button type=button class=mpx aria-label="Hide the Secret Playlist widget and stop the music" title="Hide (stops the music)">&times;</button>';
+    pill.querySelector('.mpt').addEventListener('click', function () { resumeAfter = false; if (ctl) ctl.togglePlay(); });
+    pill.querySelector('.mpx').addEventListener('click', function () {   // closing the widget also stops the music; pressing play on the hidden player brings it back
+      resumeAfter = false; closedAt = Date.now(); if (ctl && playing) ctl.pause();
+      started = false; pill.classList.remove('on'); setTimeout(function () { if (!started) pill.style.display = 'none'; }, 320);
+    });
     document.body.appendChild(pill); paint();
     requestAnimationFrame(function () { pill.classList.add('on'); });
   }
   function paint() {
     if (!pill) return;
     pill.classList.toggle('pl', playing);
-    pill.lastChild.textContent = playing ? 'Pause playlist' : 'Play playlist';
-    pill.setAttribute('aria-label', playing ? 'Pause the playlist' : 'Play the playlist');
+    pill.querySelector('.mpt').setAttribute('aria-label', playing ? 'Pause the Secret Playlist' : 'Play the Secret Playlist');
   }
 
   /* 3. once the music has been started, project pages open on top of the home page */
