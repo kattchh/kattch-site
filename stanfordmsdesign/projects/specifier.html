@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="Katerina is a Bulgarian-American designer based in Helsinki, Finland. She blends design with business and engineering, creating end-to-end solutions that scale."><meta name=robots content='noindex,nofollow'><title>Specifier</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><script defer src='https://cloud.umami.is/script.js' data-website-id='eabcb520-691a-4959-8bee-15d09c576fb2' data-domains='kattch.com,www.kattch.com' data-do-not-track='true'></script><meta name=description content="Katerina is a Bulgarian-American designer based in Helsinki, Finland. She blends design with business and engineering, creating end-to-end solutions that scale."><meta name=robots content='noindex,nofollow'><title>Specifier</title>
 <style>
 @font-face{font-family:Respira;src:url(/fonts/Respira-Black.otf) format("opentype");font-weight:900}
 html,body{margin:0;height:100%}
@@ -26,6 +26,7 @@ html.auto body{background:#eeeeea}html.auto .logo,html.auto .box{visibility:hidd
 <script>
 (function(){
 var f=document.getElementById('f'),pw=document.getElementById('pw'),go=document.getElementById('go'),err=document.getElementById('err');
+function T(n){var k=0;(function t(){if(window.umami)umami.track(n);else if(k++<10)setTimeout(t,500)})()}
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 async function open(pass){
   var r=await fetch('/stanfordmsdesign/specifier.enc'); var d=await r.json();
@@ -38,7 +39,7 @@ async function open(pass){
 f.addEventListener('submit',async function(e){
   e.preventDefault(); err.textContent=''; go.disabled=true; go.textContent='Checking…';
   try{ var html=await open(pw.value); document.open(); document.write(html); document.close(); }
-  catch(x){ err.textContent='That password is not right.'; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); go.disabled=false; go.textContent='Open'; pw.select(); }
+  catch(x){ T('specifier-wrong-password'); err.textContent='That password is not right.'; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); go.disabled=false; go.textContent='Open'; pw.select(); }
 });
 })();
 </script></html>
